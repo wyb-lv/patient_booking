@@ -1,0 +1,127 @@
+﻿@model List<Doctor>
+@{
+    ViewData["Title"] = "Doctor";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dash-body">
+    <table border="0" width="100%" style="border-spacing:0;margin-top:25px;">
+        <tr>
+            <td width="13%">
+                <a asp-area="Admin" asp-controller="Doctor" asp-action="Index">
+                    <button class="login-btn btn-primary-soft btn btn-icon-back" style="padding:11px 0;margin-left:20px;width:125px">
+                        <span class="tn-in-text">Back</span>
+                    </button>
+                </a>
+            </td>
+            <td>
+                <form asp-area="Admin" asp-controller="Doctor" asp-action="SearchDoctor" method="post" class="header-search">
+                    <input type="search" name="search" class="input-text header-searchbar" placeholder="Search Doctor name or Email" />
+                    <input type="submit" value="Search" class="login-btn btn-primary btn" style="padding:10px 25px;" />
+                </form>
+            </td>
+            <td width="15%" style="text-align:right;">
+                <p style="font-size:14px;color:rgb(119,119,119);margin:0;">Today's Date</p>
+                <p class="heading-sub12" style="margin:0;">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+            </td>
+            <td width="10%">
+                <button class="btn-label" style="display:flex;justify-content:center;align-items:center;">
+                    <img src="~/assets/img/calendar.svg" width="100%" alt="" />
+                </button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding-top:30px;">
+                <p class="heading-main12" style="margin-left:45px;font-size:20px;color:rgb(49,49,49)">All Doctors</p>
+            </td>
+            <td colspan="2">
+                <a asp-area="Admin" asp-controller="Doctor" asp-action="AddDoctor" class="non-style-link">
+                    <button class="login-btn btn-primary btn button-icon" style="margin-left:75px; display:flex; justify-content:center; align-items:center; background-image:url('./img/icons/add.svg');">
+                        Add New
+                    </button>
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <div class="abc scroll">
+                    <table width="93%" class="sub-table scrolldown" border="0">
+                        <thead>
+                            <tr>
+                                <th>Doctor Id</th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>Specialty</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.DoctorId</td>
+                                        <td>@item.Email</td>
+                                        <td>@item.FirstName @item.LastName</td>
+                                        <td>@item.PhoneNumber</td>
+                                        <td>@item.Specialty?.NameVi</td>
+                                        <td>
+                                            <a asp-area="Admin" asp-controller="Doctor" asp-action="EditDoctor" asp-route-id="@item.DoctorId" class="btn btn-sm btn-primary">Edit</a>
+                                            <a asp-area="Admin" asp-controller="Doctor" asp-action="Delete" asp-route-id="@item.DoctorId" class="btn btn-sm btn-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="no-data">No Doctor found</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<style>
+    .abc.scroll {
+        max-height: 400px;
+        overflow-y: auto;
+        margin: 0 auto;
+        width: 93%;
+        border-radius: 8px;
+    }
+
+    .sub-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+        .sub-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .sub-table tbody td {
+            padding: 10px 8px;
+            font-size: 13px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+            .sub-table tbody td .btn {
+                margin: 0 2px;
+            }
+
+    .no-data {
+        text-align: center;
+        font-style: italic;
+        color: #999;
+        padding: 20px 0;
+    }
+</style>

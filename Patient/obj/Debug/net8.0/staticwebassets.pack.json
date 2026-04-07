@@ -1,0 +1,401 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Patient.bundle.scp.css",
+      "PackagePath": "staticwebassets\\Patient.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\admin.css",
+      "PackagePath": "staticwebassets\\assets\\css\\admin.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\animations.css",
+      "PackagePath": "staticwebassets\\assets\\css\\animations.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\assets\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\font-awesome.min.css",
+      "PackagePath": "staticwebassets\\assets\\css\\font-awesome.min.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\font-inter.css",
+      "PackagePath": "staticwebassets\\assets\\css\\font-inter.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Black.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Black.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-BlackItalic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-BlackItalic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Bold.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Bold.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-BoldItalic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-BoldItalic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-ExtraBold.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-ExtraBold.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-ExtraBoldItalic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-ExtraBoldItalic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-ExtraLight-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-ExtraLight-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-ExtraLightItalic-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-ExtraLightItalic-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Italic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Italic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Light-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Light-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-LightItalic-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-LightItalic-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Medium.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Medium.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-MediumItalic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-MediumItalic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Regular.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Regular.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-SemiBold.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-SemiBold.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-SemiBoldItalic.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-SemiBoldItalic.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-Thin-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-Thin-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\fonts\\inter\\Inter-ThinItalic-BETA.woff",
+      "PackagePath": "staticwebassets\\assets\\css\\fonts\\inter\\Inter-ThinItalic-BETA.woff"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\login.css",
+      "PackagePath": "staticwebassets\\assets\\css\\login.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\main.css",
+      "PackagePath": "staticwebassets\\assets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\patient.css",
+      "PackagePath": "staticwebassets\\assets\\css\\patient.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\responsive.css",
+      "PackagePath": "staticwebassets\\assets\\css\\responsive.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\signup.css",
+      "PackagePath": "staticwebassets\\assets\\css\\signup.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\site.css",
+      "PackagePath": "staticwebassets\\assets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\style.scss",
+      "PackagePath": "staticwebassets\\assets\\css\\style.scss"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\css\\youmed.css",
+      "PackagePath": "staticwebassets\\assets\\css\\youmed.css"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\arrival-bg.jpg",
+      "PackagePath": "staticwebassets\\assets\\images\\arrival-bg.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\arrival-bg.png",
+      "PackagePath": "staticwebassets\\assets\\images\\arrival-bg.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\client.jpg",
+      "PackagePath": "staticwebassets\\assets\\images\\client.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\favicon.png",
+      "PackagePath": "staticwebassets\\assets\\images\\favicon.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\logo.png",
+      "PackagePath": "staticwebassets\\assets\\images\\logo.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p1.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p1.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p10.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p10.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p11.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p11.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p12.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p12.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p2.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p2.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p3.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p3.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p4.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p4.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p5.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p5.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p6.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p6.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p7.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p7.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p8.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p8.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\p9.png",
+      "PackagePath": "staticwebassets\\assets\\images\\p9.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\images\\slider-bg.jpg",
+      "PackagePath": "staticwebassets\\assets\\images\\slider-bg.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\account-create.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\account-create.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\arrow_forward.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\arrow_forward.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\b3.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\b3.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\b4.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\b4.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\b8.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\b8.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\bg01.jpg",
+      "PackagePath": "staticwebassets\\assets\\img\\bg01.jpg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\calendar.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\calendar.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\accountsettings.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\accountsettings.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\add.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\add.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\back-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\back-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\back-white.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\back-white.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\book-balck.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\book-balck.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\book-hover.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\book-hover.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\book.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\book.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\dashboard-hover.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\dashboard-hover.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\dashboard.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\dashboard.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\delete-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\delete-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\delete-white.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\delete-white.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\doctors-hover.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\doctors-hover.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\doctors.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\doctors.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\edit-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\edit-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\edit-white.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\edit-white.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\filter-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\filter-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\filter-white.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\filter-white.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\home-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\home-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\home.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\home.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\patients-hover.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\patients-hover.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\patients.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\patients.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\schedule-hover.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\schedule-hover.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\schedule.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\schedule.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\session-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\session-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\session.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\session.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\settings-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\settings-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\settings.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\settings.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\view-iceblue.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\view-iceblue.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\icons\\view-white.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\icons\\view-white.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\info.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\info.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\notfound.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\notfound.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\search.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\search.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\user.png",
+      "PackagePath": "staticwebassets\\assets\\img\\user.png"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\img\\view-gray.svg",
+      "PackagePath": "staticwebassets\\assets\\img\\view-gray.svg"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\assets\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\js\\custom.js",
+      "PackagePath": "staticwebassets\\assets\\js\\custom.js"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\js\\jquery-3.4.1.min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\jquery-3.4.1.min.js"
+    },
+    {
+      "Id": "C:\\HSU\\Web_Develop\\T7\\Code\\Patient_Area\\Patient\\Patient\\wwwroot\\assets\\js\\popper.min.js",
+      "PackagePath": "staticwebassets\\assets\\js\\popper.min.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.Patient.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.Patient.props",
+      "PackagePath": "build\\Patient.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.Patient.props",
+      "PackagePath": "buildMultiTargeting\\Patient.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.Patient.props",
+      "PackagePath": "buildTransitive\\Patient.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,98 @@
+@using Patient.Models.ViewModels
+@model AppointmentViewModel
+@{
+    ViewData["Title"] = "Đặt Lịch Thành Công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Success Icon -->
+            <div class="text-center mb-4">
+                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+<i class="bi bi-check-circle display-4"></i>
+                </div>
+                <h2 class="fw-bold text-success mb-2">Đặt Lịch Thành Công!</h2>
+                <p class="text-muted">Lịch hẹn của bạn đã được xác nhận</p>
+            </div>
+
+            <!-- Booking Details Card -->
+            <div class="card-youmed p-4 mb-4">
+                <div class="text-center mb-4 pb-3 border-bottom">
+                    <small class="text-muted d-block mb-2">Mã đặt lịch</small>
+                    <h3 class="fw-bold text-primary-youmed mb-0">@Model.BookingCode</h3>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-person-fill"></i> Bác sĩ</small>
+                            <p class="fw-bold mb-0">@Model.DoctorName</p>
+                            <small class="text-muted">@Model.SpecialtyName</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-gear-fill"></i> Dịch vụ</small>
+                            <p class="fw-bold mb-0">@Model.ServiceName</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-calendar3"></i> Ngày khám</small>
+                            <p class="fw-bold mb-0">@Model.FormattedDate</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-clock"></i> Giờ khám</small>
+                            <p class="fw-bold mb-0">@Model.FormattedTime</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-card-text"></i> Tiêu đề</small>
+                            <p class="fw-bold mb-0">@Model.Title</p>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <div class="col-12">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-1"><i class="bi bi-sticky"></i> Ghi chú</small>
+                                <p class="mb-0">@Model.Notes</p>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+            <!-- Important Notes -->
+            <div class="alert alert-info mb-4">
+                <h6 class="fw-bold mb-2"><i class="bi bi-info-circle"></i> Lưu ý quan trọng</h6>
+                <ul class="mb-0 small">
+                    <li>Vui lòng đến trước giờ hẹn 15 phút để làm thủ tục</li>
+                    <li>Mang theo giấy tờ tùy thân và mã đặt lịch: <strong>@Model.BookingCode</strong></li>
+                    <li>Nếu cần hủy lịch, vui lòng thông báo trước ít nhất 24 giờ</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a asp-controller="Appointment" asp-action="Index" class="btn btn-primary-youmed btn-lg rounded-pill px-4">
+                    <i class="bi bi-calendar-check"></i> Xem Lịch Hẹn
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                    <i class="bi bi-house"></i> Về Trang Chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

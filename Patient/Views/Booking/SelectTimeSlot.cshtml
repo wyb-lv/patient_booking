@@ -1,0 +1,94 @@
+@using Patient.Models.ViewModels
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Chọn Thời Gian";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Đặt lịch</a></li>
+            <li class="breadcrumb-item"><a href="javascript:history.back()">Chọn bác sĩ</a></li>
+            <li class="breadcrumb-item active">Chọn thời gian</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="card-youmed p-4 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3 class="fw-bold mb-2">@ViewBag.DoctorName</h3>
+                <p class="text-muted mb-0"><i class="bi bi-hospital"></i> @ViewBag.SpecialtyName</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                    <input type="date" id="selectedDate" class="form-control" value="@Model.SelectedDate?.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd")">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Slots -->
+    <div class="card-youmed p-4">
+        <h5 class="fw-bold mb-4">Chọn khung giờ khám</h5>
+        
+        @if (Model?.AvailableTimeSlots != null && Model.AvailableTimeSlots.Any())
+        {
+            <div class="row g-3" id="timeSlotGrid">
+                @foreach (var slot in Model.AvailableTimeSlots)
+                {
+                    @if (slot.IsAvailable)
+                    {
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <a href="@Url.Action("BookingForm", new { doctorId = Model.SelectedDoctorId, timeSlotId = slot.TimeSlotId, appointmentDate = Model.SelectedDate })" 
+                               class="btn btn-outline-primary w-100 rounded-pill time-slot-btn">
+                                <i class="bi bi-clock"></i> @slot.StartTime.ToString("HH:mm") - @slot.EndTime.ToString("HH:mm")
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <button class="btn btn-outline-secondary w-100 rounded-pill" disabled>
+                                <i class="bi bi-x-circle"></i> @slot.StartTime.ToString("HH:mm") - @slot.EndTime.ToString("HH:mm")
+                            </button>
+                        </div>
+                    }
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-calendar-x display-4 text-light mb-3 d-block"></i>
+                <h5 class="text-muted">Không có khung giờ khả dụng</h5>
+                <p class="text-muted">Vui lòng chọn ngày khác</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('selectedDate').addEventListener('change', function() {
+            const date = this.value;
+            const doctorId = @Model.SelectedDoctorId;
+            window.location.href = `@Url.Action("SelectTimeSlot")?doctorId=${doctorId}&selectedDate=${date}`;
+        });
+
+        // Add hover effect to available slots
+        document.querySelectorAll('.time-slot-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.classList.remove('btn-outline-primary');
+                this.classList.add('btn-primary-youmed');
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.classList.add('btn-outline-primary');
+                this.classList.remove('btn-primary-youmed');
+            });
+        });
+    </script>
+}

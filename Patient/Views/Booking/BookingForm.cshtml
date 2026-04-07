@@ -1,0 +1,116 @@
+@using Patient.Models.ViewModels
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Thông Tin Đặt Lịch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Đặt lịch</a></li>
+            <li class="breadcrumb-item"><a href="javascript:history.back()">Chọn thời gian</a></li>
+            <li class="breadcrumb-item active">Thông tin đặt lịch</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Booking Form -->
+        <div class="col-lg-8">
+            <div class="card-youmed p-4">
+                <h4 class="fw-bold mb-4">Thông Tin Đặt Lịch</h4>
+                
+                <form asp-action="ConfirmBooking" method="post">
+                    <input type="hidden" asp-for="SelectedDoctorId" />
+                    <input type="hidden" asp-for="SelectedTimeSlotId" />
+                    <input type="hidden" asp-for="SelectedDate" />
+                    
+                    <div class="mb-3">
+                        <label asp-for="ServiceId" class="form-label fw-bold">Chọn dịch vụ <span class="text-danger">*</span></label>
+                        <select asp-for="ServiceId" class="form-select form-select-lg" required>
+                            <option value="">-- Chọn dịch vụ --</option>
+                            @if (Model?.Services != null)
+                            {
+                                foreach (var service in Model.Services)
+                                {
+                                    <option value="@service.ServiceId" data-price="@service.Price">
+                                        @service.NameVi - @service.Price?.ToString("N0") VNĐ (@service.Duration phút)
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="ServiceId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-bold">Tiêu đề lịch hẹn <span class="text-danger">*</span></label>
+                        <input asp-for="Title" class="form-control form-control-lg" placeholder="VD: Khám tổng quát" required />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold">Ghi chú (không bắt buộc)</label>
+                        <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Mô tả triệu chứng hoặc lý do khám..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary-youmed btn-lg rounded-pill">
+                            <i class="bi bi-check-circle"></i> Xác Nhận Đặt Lịch
+                        </button>
+                        <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="col-lg-4">
+            <div class="card-youmed p-4 sticky-top" style="top: 20px;">
+                <h5 class="fw-bold mb-4">Tóm Tắt Đặt Lịch</h5>
+                
+                <div class="mb-3 pb-3 border-bottom">
+                    <small class="text-muted d-block mb-1">Bác sĩ</small>
+                    <p class="fw-bold mb-0">@ViewBag.DoctorName</p>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <small class="text-muted d-block mb-1">Ngày khám</small>
+                    <p class="fw-bold mb-0">
+                        <i class="bi bi-calendar3"></i> @ViewBag.AppointmentDate
+                    </p>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <small class="text-muted d-block mb-1">Giờ khám</small>
+                    <p class="fw-bold mb-0">
+                        <i class="bi bi-clock"></i> @ViewBag.AppointmentTime
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-muted d-block mb-1">Tổng chi phí dự kiến</small>
+                    <p class="fw-bold text-primary-youmed fs-5 mb-0" id="totalFee">-- VNĐ</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <small><i class="bi bi-info-circle"></i> Chi phí thực tế có thể thay đổi tùy theo tình trạng sức khỏe</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('ServiceId').addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const price = selectedOption.getAttribute('data-price');
+            document.getElementById('totalFee').textContent = price ? parseFloat(price).toLocaleString('vi-VN') + ' VNĐ' : '-- VNĐ';
+        });
+    </script>
+}

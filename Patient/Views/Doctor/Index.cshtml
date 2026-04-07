@@ -1,0 +1,108 @@
+﻿@using Patient.Models.ViewModels
+@model List<DoctorViewModel>
+@{
+    ViewData["Title"] = "Doctors";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                 <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary rounded-pill">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <h2 class="fw-bold text-dark">Find a Doctor</h2>
+                <div class="text-muted text-end">
+                    <small>Today's Date</small>
+                    <p class="mb-0 fw-bold">@DateTime.Now.ToString("yyyy-MM-dd")</p>
+                </div>
+            </div>
+
+            <div class="card-youmed p-4 mb-4">
+                <form asp-action="Index" method="get" class="row g-3">
+                    <div class="col-md-7">
+                        <input type="search" name="search" value="@ViewBag.SearchQuery" class="form-control form-control-lg rounded-pill" placeholder="Search Doctor Name or Email...">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="specialtyId" class="form-select form-select-lg rounded-pill">
+                            <option value="">All Specialties</option>
+                            @if (ViewBag.Specialties != null)
+                            {
+                                foreach (var specialty in ViewBag.Specialties)
+                                {
+                                    <option value="@specialty.SpecialtyId" selected="@(ViewBag.SpecialtyId == specialty.SpecialtyId)">@specialty.NameVi</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary-youmed btn-lg w-100 rounded-pill">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var doctor in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-youmed h-100 p-4 text-center hover-shadow">
+                        <div class="position-relative d-inline-block mb-3">
+                            @if (!string.IsNullOrEmpty(doctor.ProfileImageUrl))
+                            {
+                                <img src="@doctor.ProfileImageUrl" class="rounded-circle shadow-sm object-fit-cover" width="100" height="100" alt="@doctor.FullName">
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 100px; height: 100px;">
+                                    <i class="bi bi-person text-secondary fs-1"></i>
+                                </div>
+                            }
+                            <span class="position-absolute bottom-0 end-0 p-1 @(doctor.IsAvailable == true ? "bg-success" : "bg-secondary") border border-white rounded-circle" title="@(doctor.IsAvailable == true ? "Available" : "Unavailable")"></span>
+                        </div>
+                        <h5 class="fw-bold mb-1">@doctor.FullName</h5>
+                        <p class="text-primary-youmed mb-2 small fw-bold">@doctor.SpecialtyName.ToUpper()</p>
+                        <p class="text-muted small mb-3"><i class="bi bi-envelope me-1"></i>@doctor.Email</p>
+                        
+                        <div class="d-flex justify-content-center gap-2 mb-4">
+                            @if (doctor.YearsOfExperience.HasValue)
+                            {
+                                <span class="badge bg-light text-dark border"><i class="bi bi-briefcase me-1"></i>@doctor.YearsOfExperience năm</span>
+                            }
+                        </div>
+
+                        <a asp-controller="Doctor" asp-action="DoctorInfo" asp-route-id="@doctor.DoctorId" class="btn btn-primary-youmed w-100 rounded-pill">Xem Hồ Sơ</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card-youmed p-5 text-center">
+                    <i class="bi bi-search display-1 text-light mb-3"></i>
+                    <h5 class="text-muted">No doctors found</h5>
+                    <p class="text-muted">Try adjusting your search criteria</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Doctor pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.SearchQuery" asp-route-specialtyId="@ViewBag.SpecialtyId">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>

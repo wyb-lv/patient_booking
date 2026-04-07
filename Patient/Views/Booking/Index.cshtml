@@ -1,0 +1,93 @@
+﻿@using Patient.Models.ViewModels
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Đặt Lịch Khám";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary-youmed mb-3">Đặt Lịch Khám Bệnh</h1>
+        <p class="lead text-muted">Chọn chuyên khoa để bắt đầu đặt lịch khám</p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="card-youmed p-4">
+                <form asp-action="Index" method="get" class="input-group input-group-lg">
+                    <input type="text" name="search" value="@ViewBag.SearchQuery" class="form-control rounded-pill-start" placeholder="Tìm kiếm chuyên khoa...">
+                    <button type="submit" class="btn btn-primary-youmed rounded-pill-end px-4">
+                        <i class="bi bi-search"></i> Tìm kiếm
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Specialties Grid -->
+    <div class="row g-4">
+        @if (Model?.Specialties != null && Model.Specialties.Any())
+        {
+            foreach (var specialty in Model.Specialties)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <a asp-action="SelectDoctor" asp-route-specialtyId="@specialty.SpecialtyId" class="text-decoration-none">
+                        <div class="card-youmed h-100 p-4 text-center hover-shadow" style="transition: all 0.3s;">
+                            <div class="mb-3">
+                                @if (!string.IsNullOrEmpty(specialty.IconClass))
+                                {
+                                    <i class="@specialty.IconClass display-4 @specialty.ColorClass"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-heart-pulse display-4 text-primary-youmed"></i>
+                                }
+                            </div>
+                            <h5 class="fw-bold mb-2">@specialty.NameVi</h5>
+                            <p class="text-muted small mb-3">@specialty.Description</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-person-fill"></i> @specialty.DoctorCount bác sĩ
+                                </span>
+                                @if (specialty.IsPopular)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-star-fill"></i> Phổ biến
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card-youmed p-5 text-center">
+                    <i class="bi bi-inbox display-1 text-light mb-3"></i>
+                    <h5 class="text-muted">Không tìm thấy chuyên khoa</h5>
+                    <p class="text-muted">Vui lòng thử lại với từ khóa khác</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .rounded-pill-start {
+        border-top-left-radius: 50rem !important;
+        border-bottom-left-radius: 50rem !important;
+        border-right: none;
+    }
+    .rounded-pill-end {
+        border-top-right-radius: 50rem !important;
+        border-bottom-right-radius: 50rem !important;
+    }
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+    }
+</style>

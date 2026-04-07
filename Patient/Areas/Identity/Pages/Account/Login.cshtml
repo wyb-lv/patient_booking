@@ -1,0 +1,179 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Đăng Nhập";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card-youmed p-4">
+                <!-- Header Section -->
+                <div class="text-center mb-4">
+                    <i class="bi bi-shield-lock-fill display-4 text-primary-youmed"></i>
+                    <h2 class="fw-bold mt-3">Đăng Nhập</h2>
+                    <p class="text-muted">Chào mừng bạn quay trở lại VMed</p>
+                </div>
+
+                <!-- Error Messages -->
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3" role="alert"></div>
+
+                <!-- Login Form -->
+                <form id="account" method="post">
+                    <!-- Email Input -->
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-semibold">
+                            <i class="bi bi-envelope me-1"></i>Email
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-envelope-fill text-primary-youmed"></i>
+                            </span>
+                            <input asp-for="Input.Email"
+                                   class="form-control border-start-0 ps-0"
+                                   autocomplete="username"
+                                   aria-required="true"
+                                   placeholder="example@email.com" />
+                        </div>
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-semibold">
+                            <i class="bi bi-lock me-1"></i>Mật khẩu
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-lock-fill text-primary-youmed"></i>
+                            </span>
+                            <input asp-for="Input.Password"
+                                   class="form-control border-start-0 ps-0"
+                                   autocomplete="current-password"
+                                   aria-required="true"
+                                   placeholder="Nhập mật khẩu"
+                                   type="password"
+                                   id="passwordInput" />
+                            <button class="btn btn-outline-secondary border-start-0"
+                                    type="button"
+                                    id="togglePassword"
+                                    onclick="togglePasswordVisibility()">
+                                <i class="bi bi-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="Input.RememberMe" type="checkbox" id="rememberMe" />
+                            <label class="form-check-label small" for="rememberMe">
+                                Ghi nhớ đăng nhập
+                            </label>
+                        </div>
+                        <a id="forgot-password" asp-page="./ForgotPassword" class="small text-primary-youmed text-decoration-none">
+                            Quên mật khẩu?
+                        </a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button id="login-submit" type="submit" class="btn btn-primary-youmed w-100 rounded-pill mb-3 py-2">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="position-relative my-4">
+                        <hr class="text-muted" />
+                        <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">
+                            hoặc
+                        </span>
+                    </div>
+
+                    <!-- Register Link -->
+                    <div class="text-center">
+                        <p class="text-muted mb-2">
+                            Chưa có tài khoản?
+                        </p>
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl"
+                           class="btn btn-outline-primary w-100 rounded-pill">
+                            <i class="bi bi-person-plus me-2"></i>Đăng ký ngay
+                        </a>
+                    </div>
+
+                    <!-- Additional Links -->
+                    <div class="text-center mt-3">
+                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation"
+                           class="small text-muted text-decoration-none">
+                            <i class="bi bi-envelope-check me-1"></i>Gửi lại email xác nhận
+                        </a>
+                    </div>
+                </form>
+
+                @* External Login Section (Optional) *@
+                @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                {
+                    <div class="mt-4">
+                        <div class="position-relative my-4">
+                            <hr class="text-muted" />
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">
+                                Đăng nhập bằng
+                            </span>
+                        </div>
+
+                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                            <div class="d-grid gap-2">
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit"
+                                            class="btn btn-outline-secondary rounded-pill"
+                                            name="provider"
+                                            value="@provider.Name"
+                                            title="Đăng nhập bằng @provider.DisplayName">
+                                        <i class="bi bi-@provider.Name.ToLower() me-2"></i>@provider.DisplayName
+                                    </button>
+                                }
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('passwordInput');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            }
+        }
+
+        // Add animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.card-youmed');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+}

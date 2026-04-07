@@ -1,0 +1,181 @@
+@using Patient.Models.ViewModels
+@model SpecialtyViewModel
+@{
+    ViewData["Title"] = Model.NameVi;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var doctors = ViewBag.Doctors as List<DoctorViewModel> ?? new List<DoctorViewModel>();
+    var services = ViewBag.Services as List<ServiceViewModel> ?? new List<ServiceViewModel>();
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Specialty" asp-action="Index">Chuyên khoa</a></li>
+            <li class="breadcrumb-item active">@Model.NameVi</li>
+        </ol>
+    </nav>
+
+    <!-- Specialty Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card-youmed p-5 text-center">
+                <div class="mb-4">
+                    @if (!string.IsNullOrEmpty(Model.IconClass))
+                    {
+                        <i class="@Model.IconClass @Model.ColorClass" style="font-size: 5rem;"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-heart-pulse text-primary-youmed" style="font-size: 5rem;"></i>
+                    }
+                </div>
+                <h1 class="fw-bold text-secondary mb-2">@Model.NameVi</h1>
+                <p class="text-muted fs-5 mb-3">@Model.NameEn</p>
+
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 800px;">@Model.Description</p>
+                }
+
+                <div class="d-flex justify-content-center gap-3">
+                    <div class="badge bg-light text-dark border fs-6 px-4 py-2">
+                        <i class="bi bi-person-fill me-1"></i>@Model.DoctorCount bác sĩ
+                    </div>
+                    @if (Model.IsPopular)
+                    {
+                        <div class="badge bg-warning text-dark fs-6 px-4 py-2">
+                            <i class="bi bi-star-fill me-1"></i>Phổ biến
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    @if (services.Any())
+    {
+        <div class="row mb-5">
+            <div class="col-12">
+                <h4 class="fw-bold text-secondary mb-4">
+                    <i class="bi bi-hospital text-primary-youmed me-2"></i>Dịch vụ khám
+                </h4>
+                <div class="row g-3">
+                    @foreach (var service in services)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card-youmed p-4 h-100">
+                                <h6 class="fw-bold mb-2">@service.NameVi</h6>
+                                @if (!string.IsNullOrEmpty(service.Description))
+                                {
+                                    <p class="text-muted small mb-3">@service.Description</p>
+                                }
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="text-success fw-bold">
+                                        @if (service.Price.HasValue)
+                                        {
+                                            @($"{service.Price.Value:N0} VNĐ")
+                                        }
+                                        else
+                                        {
+                                            <text>Liên hệ</text>
+                                        }
+                                    </span>
+                                    <span class="text-muted small">
+                                        <i class="bi bi-clock me-1"></i>~@service.Duration phút
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Doctors Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold text-secondary mb-0">
+                    <i class="bi bi-people-fill text-primary-youmed me-2"></i>Đội ngũ bác sĩ
+                </h4>
+                @if (doctors.Any())
+                {
+                    <a asp-controller="Booking" asp-action="Index" asp-route-specialtyId="@Model.SpecialtyId"
+                       class="btn btn-primary-youmed rounded-pill px-4">
+                        <i class="bi bi-calendar-plus me-1"></i>Đặt lịch khám
+                    </a>
+                }
+            </div>
+
+            @if (doctors.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var doctor in doctors)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card-youmed p-4 h-100">
+                                <div class="d-flex align-items-start mb-3">
+                                    <img src="@(doctor.ProfileImageUrl ?? "/assets/img/user.png")"
+                                         class="rounded-circle me-3 shadow-sm"
+                                         width="70" height="70"
+                                         style="object-fit: cover;"
+                                         alt="@doctor.FullName"
+                                         onerror="this.src='/assets/img/user.png'">
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold mb-1">@doctor.FullName</h6>
+                                        <p class="text-muted small mb-2">
+                                            <i class="bi bi-award me-1"></i>@doctor.YearsOfExperience năm kinh nghiệm
+                                        </p>
+                                        @if (doctor.IsAvailable == true)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle"></i> Đang hoạt động
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="d-grid gap-2">
+                                    <a asp-controller="Doctor" asp-action="DoctorInfo" asp-route-id="@doctor.DoctorId"
+                                       class="btn btn-outline-primary rounded-pill btn-sm">
+                                        <i class="bi bi-eye me-1"></i>Xem hồ sơ
+                                    </a>
+                                    <a asp-controller="Booking" asp-action="SelectTimeSlot"
+                                       asp-route-specialtyId="@Model.SpecialtyId"
+                                       asp-route-doctorId="@doctor.DoctorId"
+                                       class="btn btn-primary-youmed rounded-pill btn-sm">
+                                        <i class="bi bi-calendar-plus me-1"></i>Đặt lịch
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="card-youmed p-5 text-center">
+                    <i class="bi bi-person-x display-1 text-muted mb-3"></i>
+                    <h5 class="text-muted mb-2">Chưa có bác sĩ</h5>
+                    <p class="text-muted">Hiện tại chuyên khoa này chưa có bác sĩ nào</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-5">
+                <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách chuyên khoa
+            </a>
+        </div>
+    </div>
+</div>

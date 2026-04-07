@@ -1,0 +1,78 @@
+@using Patient.Models.ViewModels
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Chọn Bác Sĩ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Đặt lịch</a></li>
+            <li class="breadcrumb-item active">Chọn bác sĩ</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Chọn Bác Sĩ - @ViewBag.SpecialtyName</h2>
+        <p class="text-muted">Vui lòng chọn bác sĩ bạn muốn đặt lịch khám</p>
+    </div>
+
+    <!-- Doctors List -->
+    <div class="row g-4">
+        @if (Model?.Doctors != null && Model.Doctors.Any())
+        {
+            foreach (var doctor in Model.Doctors)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-youmed h-100 p-4">
+                        <div class="text-center mb-3">
+                            @if (!string.IsNullOrEmpty(doctor.ProfileImageUrl))
+                            {
+                                <img src="@doctor.ProfileImageUrl" class="rounded-circle shadow-sm" width="100" height="100" alt="@doctor.FullName">
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 100px; height: 100px;">
+                                    <i class="bi bi-person text-secondary fs-1"></i>
+                                </div>
+                            }
+                            @if (doctor.IsAvailable == true)
+                            {
+                                <span class="badge bg-success mt-2">Đang hoạt động</span>
+                            }
+                        </div>
+
+                        <h5 class="fw-bold text-center mb-2">@doctor.FullName</h5>
+                        <p class="text-center text-muted small mb-3">@doctor.Email</p>
+
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            @if (doctor.YearsOfExperience.HasValue)
+                            {
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-briefcase"></i> @doctor.YearsOfExperience năm
+                                </span>
+                            }
+                        </div>
+
+                        <a asp-action="SelectTimeSlot" asp-route-doctorId="@doctor.DoctorId" class="btn btn-primary-youmed w-100 rounded-pill">
+                            <i class="bi bi-calendar-check"></i> Chọn lịch khám
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card-youmed p-5 text-center">
+                    <i class="bi bi-person-x display-1 text-light mb-3"></i>
+                    <h5 class="text-muted">Không có bác sĩ khả dụng</h5>
+                    <a asp-action="Index" class="btn btn-outline-primary mt-3">Quay lại</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

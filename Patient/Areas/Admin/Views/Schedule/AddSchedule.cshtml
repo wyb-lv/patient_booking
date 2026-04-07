@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Add Schedule";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var doctors = ViewBag.Doctors as List<Doctor> ?? new();
+    var timeslots = ViewBag.TimeSlots as List<string> ?? new();
+}
+
+<div style="max-width:700px; margin:30px auto; padding:25px; background:#fff; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+    <h2>Add Schedule</h2>
+
+    <form asp-area="Admin" asp-controller="Schedule" asp-action="AddSchedule" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label>Doctor</label>
+            <select name="DoctorId" class="form-control" required>
+                <option value="">-- Select Doctor --</option>
+                @foreach (var doc in doctors)
+                {
+                    <option value="@doc.DoctorId">@doc.FirstName @doc.LastName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Day of Week</label>
+            <select name="DayOfWeek" class="form-control" required>
+                <option value="0">Sunday</option>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Start Time</label>
+            <select name="StartTime" class="form-control" required>
+                <option value="">-- Select Start Time --</option>
+                @foreach (var slot in timeslots)
+                {
+                    <option value="@slot">@slot</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>End Time</label>
+            <select name="EndTime" class="form-control" required>
+                <option value="">-- Select End Time --</option>
+                @foreach (var slot in timeslots)
+                {
+                    <option value="@slot">@slot</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Slot Duration (minutes)</label>
+            <input name="SlotDurationMinutes" type="number" class="form-control" min="1" value="30" required />
+        </div>
+
+        <div class="form-group">
+            <label>Is Closed?</label>
+            <input name="IsClosed" type="checkbox" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:10px;">Save Schedule</button>
+    </form>
+</div>

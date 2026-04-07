@@ -1,0 +1,148 @@
+@using SpecialtyViewModel = Patient.Models.ViewModels.SpecialtyViewModel
+@model List<SpecialtyViewModel>
+@{
+    ViewData["Title"] = "Chuyên khoa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active">Chuyên khoa</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-secondary mb-3">
+                <i class="bi bi-heart-pulse text-primary-youmed me-2"></i>Chuyên khoa
+            </h2>
+            <p class="text-muted">Khám phá các chuyên khoa y tế với đội ngũ bác sĩ chuyên môn cao</p>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <form asp-action="Index" method="get" class="d-flex gap-2">
+                <div class="flex-grow-1">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" 
+                               name="search" 
+                               class="form-control border-start-0 ps-0" 
+                               placeholder="Tìm kiếm chuyên khoa..." 
+                               value="@ViewBag.SearchQuery">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary-youmed rounded-pill px-4">
+                    <i class="bi bi-search me-1"></i>Tìm kiếm
+                </button>
+                @if (!string.IsNullOrEmpty(ViewBag.SearchQuery))
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                        <i class="bi bi-x-circle me-1"></i>Xóa bộ lọc
+                    </a>
+                }
+            </form>
+        </div>
+    </div>
+
+    <!-- Specialties Grid -->
+    <div class="row g-4 mb-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var specialty in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <a asp-action="Details" asp-route-id="@specialty.SpecialtyId" class="text-decoration-none">
+                        <div class="card-youmed h-100 p-4 hover-shadow" style="transition: all 0.3s;">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="me-3">
+                                    @if (!string.IsNullOrEmpty(specialty.IconClass))
+                                    {
+                                        <i class="@specialty.IconClass display-4 @specialty.ColorClass"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-heart-pulse display-4 text-primary-youmed"></i>
+                                    }
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h5 class="fw-bold mb-1 text-secondary">@specialty.NameVi</h5>
+                                    <p class="text-muted small mb-0">@specialty.NameEn</p>
+                                </div>
+                            </div>
+                            
+                            @if (!string.IsNullOrEmpty(specialty.Description))
+                            {
+                                <p class="text-muted small mb-3">@specialty.Description</p>
+                            }
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <div class="d-flex gap-2">
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-person-fill"></i> @specialty.DoctorCount bác sĩ
+                                    </span>
+                                    @if (specialty.IsPopular)
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            <i class="bi bi-star-fill"></i> Phổ biến
+                                        </span>
+                                    }
+                                </div>
+                                <i class="bi bi-arrow-right-circle text-primary-youmed fs-5"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card-youmed p-5 text-center">
+                    <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                    <h5 class="text-muted mb-2">Không tìm thấy chuyên khoa</h5>
+                    <p class="text-muted">Vui lòng thử lại với từ khóa khác</p>
+                    <a asp-action="Index" class="btn btn-primary-youmed rounded-pill px-4 mt-3">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Specialty pagination">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link rounded-pill mx-1" 
+                           asp-action="Index" 
+                           asp-route-page="@i" 
+                           asp-route-search="@ViewBag.SearchQuery">
+                            @i
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
+
+<style>
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    }
+</style>
+

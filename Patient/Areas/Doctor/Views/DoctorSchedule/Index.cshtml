@@ -1,0 +1,247 @@
+﻿@model List<DoctorSchedule>
+
+@{
+   
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="row align-items-center mb-4">
+    <div class="col-md-6">
+        <h2 class="fw-bold text-secondary mb-1">Quản lý Lịch khám</h2>
+        <p class="text-muted mb-0">Thiết lập và quản lý lịch làm việc của bác sĩ</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <div class="d-inline-block text-end me-3">
+            <small class="text-muted d-block">Hôm nay</small>
+            <p class="mb-0 fw-bold">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+        </div>
+        <div class="btn-label d-inline-flex justify-content-center align-items-center bg-white shadow-sm rounded-circle p-2" style="width: 45px; height: 45px;">
+            <img src="~/assets/img/calendar.svg" width="24" height="24">
+        </div>
+    </div>
+</div>
+
+<div class="card-youmed border-0 shadow-sm p-4 mb-4">
+    <form asp-controller="DoctorSchedule" asp-action="Index" method="get" class="row g-3">
+        <div class="col-md-10">
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+                <input type="search" name="search" class="form-control bg-light border-0" placeholder="Tìm kiếm lịch khám...">
+            </div>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary-youmed w-100">Tìm kiếm</button>
+        </div>
+    </form>
+</div>
+
+<div class="card-youmed border-0 shadow-sm overflow-hidden">
+    <div class="card-header bg-white py-3 border-bottom border-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Tất cả lịch khám (@Model.Count)</h5>
+        <a href="@Url.Action("AddDoctorSchedule", "DoctorSchedule", new { area = "Doctor" })" class="btn btn-primary-youmed btn-sm rounded-pill px-3">
+            <i class="bi bi-plus-lg me-1"></i>Thêm lịch khám
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-secondary small">
+                <tr>
+                    <th class="ps-4 py-3">ID</th>
+                    <th class="py-3">Bác sĩ</th>
+                    <th class="py-3">Thứ</th>
+                    <th class="py-3">Giờ bắt đầu</th>
+                    <th class="py-3">Giờ kết thúc</th>
+                    <th class="py-3 text-center">Trạng thái</th>
+                    <th class="py-3 text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary-youmed">#@item.ScheduleId</td>
+                            <td>
+                                <div class="fw-bold">@(item.Doctor != null ? $"BS. {item.Doctor.FirstName} {item.Doctor.LastName}" : "N/A")</div>
+                            </td>
+                            <td>
+                                @{
+                                    string day = item.DayOfWeek switch
+                                    {
+                                        1 => "Thứ 2",
+                                        2 => "Thứ 3",
+                                        3 => "Thứ 4",
+                                        4 => "Thứ 5",
+                                        5 => "Thứ 6",
+                                        6 => "Thứ 7",
+                                        0 => "Chủ nhật",
+                                        _ => item.DayOfWeek.ToString()
+                                    };
+                                }
+                                @day
+                            </td>
+                            <td>@item.StartTime.ToString("HH:mm")</td>
+                            <td>@item.EndTime.ToString("HH:mm")</td>
+                            <td class="text-center">
+                                @if (item.IsClosed == true)
+                                {
+                                    <span class="badge bg-danger">Đóng</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Mở</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <a href="@Url.Action("EditDoctorSchedule", new { id = item.ScheduleId })" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1">
+                                        <i class="bi bi-pencil-square me-1"></i>Sửa
+                                    </a>
+                                    <a href="@Url.Action("UpdateScheduleStatus", new { id = item.ScheduleId })" 
+                                       class="btn btn-sm @(item.IsClosed == true ? "btn-outline-success" : "btn-outline-warning") rounded-pill px-3"
+                                       onclick="return confirm('Bạn có chắc chắn muốn @(item.IsClosed == true ? "mở" : "đóng") lịch khám này?')">
+                                        <i class="bi @(item.IsClosed == true ? "bi-play-circle" : "bi-pause-circle") me-1"></i>@(item.IsClosed == true ? "Mở" : "Đóng")
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-calendar-x display-6 d-block mb-3 opacity-25"></i>
+                            Không tìm thấy lịch khám nào
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+    .popup {
+        animation: transitionIn-Y-bottom 0.5s;
+    }
+
+    .sub-table {
+        animation: transitionIn-Y-bottom 0.5s;
+    }
+    /* Toàn bộ bảng scrollable */
+    .abc.scroll {
+        max-height: 400px; /* chiều cao cố định cho scroll */
+        overflow-y: auto; /* cuộn theo chiều dọc */
+        margin: 0 auto;
+        width: 93%; /* theo width bảng */
+        border-radius: 8px;
+    }
+
+    /* Bảng chính */
+    .sub-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px; /* tránh quá nhỏ */
+    }
+
+
+
+        /* Style cho các dòng dữ liệu */
+        .sub-table tbody tr {
+            background-color: #fff;
+            transition: background 0.3s;
+        }
+
+            .sub-table tbody tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+
+            /* Hover từng dòng */
+            .sub-table tbody tr:hover {
+                background-color: #e6f7ff;
+            }
+
+        /* Dữ liệu từng cell */
+        .sub-table tbody td {
+            padding: 10px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+            /* Các nút Delete / Update */
+            .sub-table tbody td .Delete,
+            .sub-table tbody td .Update {
+                padding: 5px 10px;
+                margin: 0 2px;
+                font-size: 12px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                color: #fff;
+                text-decoration: none;
+            }
+
+            .sub-table tbody td .Delete {
+                background-color: #e74c3c;
+            }
+
+            .sub-table tbody td .Update {
+                background-color: #3498db;
+            }
+
+            .sub-table tbody td .Disable {
+                background-color: #f39c12;
+            }
+
+            .sub-table tbody td .Enable {
+                background-color: #27ae60;
+            }
+
+            /* Khi hover các nút */
+            .sub-table tbody td .Delete:hover {
+                background-color: #c0392b;
+            }
+
+            .sub-table tbody td .Update:hover {
+                background-color: #2980b9;
+            }
+
+            .sub-table tbody td .Disable:hover {
+                background-color: #e67e22;
+            }
+
+            .sub-table tbody td .Enable:hover {
+                background-color: #229954;
+            }
+
+    /* Status badges */
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-open {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .status-closed {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    /* Khi không có dữ liệu */
+    .no-data {
+        text-align: center;
+        font-style: italic;
+        color: #999;
+        padding: 20px 0;
+    }
+
+</style>

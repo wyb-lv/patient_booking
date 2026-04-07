@@ -1,0 +1,226 @@
+﻿@model Doctor
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Edit Doctor</h3>
+                    </div>
+
+                    <form asp-controller="Doctor" asp-action="EditDoctor" method="post">
+                        <div class="card-body">
+                            <!-- Hidden field for DoctorId -->
+                            <input type="hidden" asp-for="DoctorId">
+
+                            <div class="form-group">
+                                <label asp-for="FirstName">First Name</label>
+                                <input type="text" class="form-control" asp-for="FirstName" placeholder="Enter First Name" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="LastName">Last Name</label>
+                                <input type="text" class="form-control" asp-for="LastName" placeholder="Enter Last Name" required />
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Email">Email</label>
+                                        <input type="email" class="form-control" asp-for="Email" placeholder="Enter Email" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="PhoneNumber">Phone Number</label>
+                                        <input type="tel" class="form-control" asp-for="PhoneNumber" placeholder="Enter Phone Number" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="SpecialtyId">Specialty</label>
+                                <select class="form-control" asp-for="SpecialtyId"
+                                        asp-items="@(new SelectList(ViewBag.Specialties, "SpecialtyId", "NameVi", Model.SpecialtyId))">
+                                    <option value="">Select Specialty</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Qualification">Qualification</label>
+                                <input type="text" class="form-control" asp-for="Qualification" placeholder="Enter Qualification" />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="YearsOfExperience">Years of Experience</label>
+                                <input type="number" class="form-control" asp-for="YearsOfExperience" placeholder="Enter Years of Experience" />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="ProfileImageUrl">Profile Image URL</label>
+                                <input type="text" class="form-control" asp-for="ProfileImageUrl" placeholder="Enter Image URL" />
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" asp-for="IsAvailable" />
+                                <label class="form-check-label" asp-for="IsAvailable">Is Available</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" asp-for="IsActive" />
+                                <label class="form-check-label" asp-for="IsActive">Is Active</label>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                            <a href="@Url.Action("Index", "Doctor")" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Card Styling */
+    .card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+    .card-primary {
+        border-top: 3px solid #007bff;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-bottom: none;
+        padding: 1.25rem 1.5rem;
+    }
+
+        .card-header .card-title {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+    .card-body {
+        padding: 2rem 1.5rem;
+        background-color: #fff;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+    .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background-color: #f7fafc;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+            background-color: #fff;
+            outline: none;
+        }
+
+        .form-control:hover:not(:focus) {
+            border-color: #cbd5e0;
+        }
+
+    select.form-control {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
+        cursor: pointer;
+    }
+
+    .card-footer {
+        background-color: #f7fafc;
+        border-top: 1px solid #e2e8f0;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .btn {
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        height: fit-content;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        box-shadow: 0 4px 6px rgba(102,126,234,0.3);
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102,126,234,0.4);
+        }
+
+    .btn-secondary {
+        background-color: #e2e8f0;
+        color: #2d3748;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e0;
+            transform: translateY(-2px);
+        }
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .card-body {
+            padding: 1.5rem 1rem;
+        }
+
+        .card-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+            .card-footer .btn {
+                width: 100%;
+            }
+    }
+</style>

@@ -1,0 +1,163 @@
+﻿@using Patient.Models.ViewModels
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container text-center text-md-start">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h1 class="display-5 fw-bold mb-3 text-secondary">Nền tảng Y tế<br><span class="text-primary-youmed">Chăm sóc sức khỏe toàn diện - VMed</span></h1>
+                <p class="lead text-muted mb-4">Kết nối với hơn 100 chuyên gia, bác sĩ và các cơ sở y tế hàng đầu.</p>
+
+                <form asp-controller="Doctor" asp-action="Index" method="get" class="header-search shadow-sm bg-white p-1 rounded-pill d-flex">
+                    <i class="bi bi-search ms-3 mt-3 position-absolute"></i>
+                    <input type="search" name="search" class="border-0 flex-grow-1 ps-5 py-3 rounded-pill" style="outline: none;" placeholder="Tìm tên bác sĩ...">
+                    <button class="btn btn-primary-youmed rounded-pill px-4 m-1" type="submit">Tìm kiếm</button>
+                </form>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="~/assets/img/hero-banner-placeholder.png" onerror="this.src='https://youmed.vn/dat-kham/assets/images/banner_home_new.png'" class="img-fluid" alt="Medical Banner" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <!-- Main Service Grid -->
+    <div class="row g-4 justify-content-center mb-5">
+        <div class="col-6 col-md-3 text-center">
+            <a asp-controller="Doctor" asp-action="Index" class="text-decoration-none">
+                <div class="card-youmed p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 100px; width: 100px; margin: 0 auto;">
+                    <i class="bi bi-person-badge fs-1 text-primary-youmed"></i>
+                </div>
+                <h6 class="fw-bold text-secondary">Xem danh sách<br>Bác sĩ</h6>
+            </a>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+            <a asp-controller="Specialty" asp-action="Index" class="text-decoration-none">
+                <div class="card-youmed p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 100px; width: 100px; margin: 0 auto;">
+                    <i class="bi bi-heart-pulse fs-1 text-success"></i>
+                </div>
+                <h6 class="fw-bold text-secondary">Xem danh sách<br>Chuyên khoa</h6>
+            </a>
+        </div>
+        <div class="col-6 col-md-3 text-center">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Appointment" asp-action="Index" class="text-decoration-none">
+                    <div class="card-youmed p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 100px; width: 100px; margin: 0 auto;">
+                        <i class="bi bi-calendar-check fs-1 text-info"></i>
+                    </div>
+                    <h6 class="fw-bold text-secondary">Xem lịch hẹn<br>của tôi</h6>
+                </a>
+            }
+            else
+            {
+                <a asp-area="Identity" asp-page="/Account/Login" class="text-decoration-none">
+                    <div class="card-youmed p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 100px; width: 100px; margin: 0 auto;">
+                        <i class="bi bi-calendar-check fs-1 text-info"></i>
+                    </div>
+                    <h6 class="fw-bold text-secondary">Xem lịch hẹn<br>của tôi</h6>
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Specialities -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="section-title mb-0">Chuyên khoa phổ biến</h4>
+                <a asp-controller="Specialty" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill">Xem tất cả</a>
+            </div>
+
+            @if (Model.PopularSpecialties != null && Model.PopularSpecialties.Any())
+            {
+                <div class="row g-3">
+                    @foreach (var specialty in Model.PopularSpecialties.Take(4))
+                    {
+                        <div class="col-6 col-md-3">
+                            <a asp-controller="Specialty" asp-action="Details" asp-route-id="@specialty.SpecialtyId" class="text-decoration-none">
+                                <div class="card-youmed p-3 d-flex align-items-center hover-shadow" style="transition: all 0.3s;">
+                                    @if (!string.IsNullOrEmpty(specialty.IconClass))
+                                    {
+                                        <i class="@specialty.IconClass @specialty.ColorClass fs-3 me-3"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-heart-pulse text-primary-youmed fs-3 me-3"></i>
+                                    }
+                                    <div>
+                                        <h6 class="fw-bold mb-0 text-secondary">@specialty.NameVi</h6>
+                                        <small class="text-muted">@specialty.NameEn</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>Chưa có chuyên khoa nào được đánh dấu là phổ biến.
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Top Doctors -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="section-title mb-0">Bác sĩ nổi bật</h4>
+                <a asp-controller="Doctor" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill">Xem tất cả</a>
+            </div>
+
+            @if (Model.TopDoctors != null && Model.TopDoctors.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var doctor in Model.TopDoctors.Take(4))
+                    {
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card-youmed h-100 p-3 text-center">
+                                <img src="@(doctor.ProfileImageUrl ?? "/assets/img/user.png")"
+                                     class="rounded-circle mb-3 mx-auto shadow-sm"
+                                     width="100" height="100"
+                                     style="object-fit:cover;"
+                                     alt="@doctor.FullName"
+                                     onerror="this.src='/assets/img/user.png'">
+                                <h6 class="fw-bold mb-1">@doctor.FullName</h6>
+                                <p class="text-muted small mb-2">@doctor.SpecialtyName</p>
+                                @if (doctor.YearsOfExperience.HasValue)
+                                {
+                                    <p class="text-muted small mb-2">
+                                        <i class="bi bi-award me-1"></i>@doctor.YearsOfExperience năm kinh nghiệm
+                                    </p>
+                                }
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a asp-controller="Doctor" asp-action="DoctorInfo" asp-route-id="@doctor.DoctorId" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-person-circle me-1"></i>Xem hồ sơ
+                                    </a>
+                                    <a asp-controller="Booking" asp-action="Index" asp-route-doctorId="@doctor.DoctorId" class="btn btn-primary-youmed btn-sm">
+                                        <i class="bi bi-calendar-check me-1"></i>Đặt lịch
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>Chưa có bác sĩ nào trong hệ thống.
+                </div>
+            }
+        </div>
+    </div>
+</div>

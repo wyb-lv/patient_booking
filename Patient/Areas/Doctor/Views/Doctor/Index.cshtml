@@ -1,0 +1,175 @@
+﻿@model List<Doctor>
+
+@{
+   
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="row align-items-center mb-4">
+    <div class="col-md-6">
+        <h2 class="fw-bold text-secondary mb-1">Quản lý Bác sĩ</h2>
+        <p class="text-muted mb-0">Danh sách đội ngũ bác sĩ VMed</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <div class="d-inline-block text-end me-3">
+            <small class="text-muted d-block">Hôm nay</small>
+            <p class="mb-0 fw-bold">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+        </div>
+        <div class="btn-label d-inline-flex justify-content-center align-items-center bg-white shadow-sm rounded-circle p-2" style="width: 45px; height: 45px;">
+            <img src="~/assets/img/calendar.svg" width="24" height="24">
+        </div>
+    </div>
+</div>
+
+<div class="card-youmed border-0 shadow-sm p-4 mb-4">
+    <form asp-controller="Doctor" asp-action="Index" method="get" class="row g-3">
+        <div class="col-md-10">
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+                <input type="search" name="search" class="form-control bg-light border-0" placeholder="Tìm tên bác sĩ hoặc Email...">
+            </div>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary-youmed w-100">Tìm kiếm</button>
+        </div>
+    </form>
+</div>
+
+<div class="card-youmed border-0 shadow-sm overflow-hidden">
+    <div class="card-header bg-white py-3 border-bottom border-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Thông tin bác sĩ </h5>
+       
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-secondary small">
+                <tr>
+                    <th class="ps-4 py-3">ID</th>
+                    <th class="py-3">Họ và tên</th>
+                    <th class="py-3">Email</th>
+                    <th class="py-3">Điện thoại</th>
+                    <th class="py-3 text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary-youmed">#@item.DoctorId</td>
+                            <td>
+                                <div class="fw-bold">BS. @item.FirstName @item.LastName</div>
+                                <small class="text-muted">Chuyên khoa: @item.SpecialtyId</small>
+                            </td>
+                            <td>@item.Email</td>
+                            <td>@item.PhoneNumber</td>
+                            <td class="text-center">
+                                <a href="@Url.Action("EditDoctor", new { id = item.DoctorId })" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    <i class="bi bi-pencil-square me-1"></i>Sửa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-person-x display-6 d-block mb-3 opacity-25"></i>
+                            Không tìm thấy bác sĩ nào
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+    .popup {
+        animation: transitionIn-Y-bottom 0.5s;
+    }
+
+    .sub-table {
+        animation: transitionIn-Y-bottom 0.5s;
+    }
+    /* Toàn bộ bảng scrollable */
+    .abc.scroll {
+        max-height: 400px; /* chiều cao cố định cho scroll */
+        overflow-y: auto; /* cuộn theo chiều dọc */
+        margin: 0 auto;
+        width: 93%; /* theo width bảng */
+        border-radius: 8px;
+    }
+
+    /* Bảng chính */
+    .sub-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px; /* tránh quá nhỏ */
+    }
+
+
+
+        /* Style cho các dòng dữ liệu */
+        .sub-table tbody tr {
+            background-color: #fff;
+            transition: background 0.3s;
+        }
+
+            .sub-table tbody tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+
+            /* Hover từng dòng */
+            .sub-table tbody tr:hover {
+                background-color: #e6f7ff;
+            }
+
+        /* Dữ liệu từng cell */
+        .sub-table tbody td {
+            padding: 10px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+            /* Các nút Delete / Update */
+            .sub-table tbody td .Delete,
+            .sub-table tbody td .Update {
+                padding: 5px 10px;
+                margin: 0 2px;
+                font-size: 12px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                color: #fff;
+                text-decoration: none;
+            }
+
+            .sub-table tbody td .Delete {
+                background-color: #e74c3c;
+            }
+
+            .sub-table tbody td .Update {
+                background-color: #3498db;
+            }
+
+            /* Khi hover các nút */
+            .sub-table tbody td .Delete:hover {
+                background-color: #c0392b;
+            }
+
+            .sub-table tbody td .Update:hover {
+                background-color: #2980b9;
+            }
+
+    /* Khi không có dữ liệu */
+    .no-data {
+        text-align: center;
+        font-style: italic;
+        color: #999;
+        padding: 20px 0;
+    }
+
+</style>

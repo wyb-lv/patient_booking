@@ -1,0 +1,113 @@
+﻿@model List<Patient>
+@{
+    ViewData["Title"] = "Patient";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dash-body">
+    <table border="0" width="100%" style="border-spacing:0; margin:0; padding:0; margin-top:25px;">
+        <tr>
+            <td width="13%">
+                <a href="@Url.Action("Index", "Patient")">
+                    <button class="login-btn btn-primary-soft btn btn-icon-back"
+                            style="padding-top:11px; padding-bottom:11px; margin-left:20px; width:125px;">
+                        <font class="tn-in-text">Back</font>
+                    </button>
+                </a>
+            </td>
+
+            <td>
+                <form asp-controller="Patient" asp-action="SearchPatient" method="post" class="header-search">
+                    <input type="search" name="search" class="input-text header-searchbar"
+                           placeholder="Search Patient name or Email" list="patient">&nbsp;&nbsp;
+                    <input type="submit" value="Search"
+                           class="login-btn btn-primary btn"
+                           style="padding-left:25px; padding-right:25px; padding-top:10px; padding-bottom:10px;">
+                </form>
+            </td>
+
+            <td width="15%">
+                <p style="font-size:14px; color:rgb(119,119,119); padding:0; margin:0; text-align:right;">
+                    Today's Date
+                </p>
+                <p class="heading-sub12" style="padding:0; margin:0;">
+                    @DateTime.Now.ToString("dd/MM/yyyy")
+                </p>
+            </td>
+
+            <td width="10%">
+                <button class="btn-label" style="display:flex; justify-content:center; align-items:center;">
+                    <img src="~/assets/img/calendar.svg" width="100%">
+                </button>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="4" style="padding-top:10px;">
+                <p class="heading-main12" style="margin-left:45px; font-size:18px; color:rgb(49,49,49)">
+                    All Patients (@(Model?.Count ?? 0))
+                </p>
+
+                <a asp-area="Admin" asp-controller="Patient" asp-action="AddPatient" class="non-style-link">
+                    <button class="login-btn btn-primary btn button-icon" style="display: flex; justify-content:center; align-items:center; margin-left:75px; background-image: url(' ./img/icons/add.svg');">
+                        Add New
+                    </button>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="4">
+                <center>
+                    <div class="abc scroll">
+                        <table width="93%" class="styled-table sub-table scrolldown">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Date of Birth</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    var index = 1;
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@index</td>
+                                            <td>@item.FirstName</td>
+                                            <td>@item.LastName</td>
+                                            <td>@item.PhoneNumber</td>
+                                            <td>@item.UserId</td>
+                                            <td>@item.DateOfBirth?.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <button type="button" class="Delete">
+                                                    <a asp-controller="Patient" asp-action="Delete" asp-route-id="@item.PatientId">Delete</a>
+                                                </button>
+                                                <button type="button" class="Update">
+                                                    <a asp-controller="Patient" asp-action="EditPatient" asp-route-id="@item.PatientId">Update</a>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        index++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7" class="no-data">No patients found</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </center>
+            </td>
+        </tr>
+    </table>
+</div>

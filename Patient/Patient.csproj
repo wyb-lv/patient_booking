@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\js\site.js" />
+      <_ContentIncludedByDefault Remove="Views\Schedule\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\Doctor\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\Doctor\SearchDoctor.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\DoctorSchedule\AddDoctorSchedule.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\DoctorSchedule\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\DoctorSchedule\SearchDoctorSchedule.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Doctor\Views\Appointment\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Admin\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Appointment\AddAppointment.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Appointment\EditAppointment.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Appointment\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Doctor\AddDoctor.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Doctor\EditDoctor.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Doctor\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Doctor\SearchDoctor.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Patient\AddPatient.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Patient\EditPatient.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Patient\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Patient\SearchPatient.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Schedule\AddSchedule.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Schedule\EditSchedule.cshtml" />
+      <_ContentIncludedByDefault Remove="Areas\Admin\Views\Schedule\Index.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.22" />
+      <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.22" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.22">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Areas\Admin\Data\" />
+      <Folder Include="Areas\Admin\Models\" />
+      <Folder Include="Areas\Doctor\Data\" />
+      <Folder Include="Areas\Doctor\Models\" />
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
+</Project>

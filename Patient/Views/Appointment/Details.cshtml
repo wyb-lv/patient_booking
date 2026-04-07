@@ -1,0 +1,336 @@
+@using AppointmentViewModel = Patient.Models.ViewModels.AppointmentViewModel
+@model AppointmentViewModel
+@{
+    ViewData["Title"] = "Appointment Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Appointment" asp-action="Index">Lịch khám</a></li>
+            <li class="breadcrumb-item active">Chi tiết</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold text-secondary mb-1">Chi tiết lịch hẹn</h2>
+                    <p class="text-muted mb-0">Mã đặt khám: <span class="fw-bold text-primary-youmed">@Model.BookingCode</span></p>
+                </div>
+                <div>
+                    <span class="badge @Model.StatusBadgeClass fs-6 px-3 py-2">
+                        <i class="@Model.StatusIcon me-1"></i> @Model.Status
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Information -->
+        <div class="col-lg-8 mb-4">
+            <!-- Appointment Info Card -->
+            <div class="card-youmed p-4 mb-4">
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-calendar-event text-primary-youmed me-2"></i>Thông tin lịch hẹn
+                </h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-card-heading text-primary-youmed fs-5 me-3 mt-1"></i>
+                            <div>
+                                <small class="text-muted d-block">Tiêu đề</small>
+                                <p class="mb-0 fw-bold">@Model.Title</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-calendar3 text-primary-youmed fs-5 me-3 mt-1"></i>
+                            <div>
+                                <small class="text-muted d-block">Ngày & Giờ</small>
+                                <p class="mb-0 fw-bold">@Model.FormattedDateTime</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-hospital text-primary-youmed fs-5 me-3 mt-1"></i>
+                            <div>
+                                <small class="text-muted d-block">Dịch vụ</small>
+                                <p class="mb-0 fw-bold">@Model.ServiceName</p>
+                                @if (!string.IsNullOrEmpty(Model.ServiceDescription))
+                                {
+                                    <small class="text-muted">@Model.ServiceDescription</small>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-cash-coin text-primary-youmed fs-5 me-3 mt-1"></i>
+                            <div>
+                                <small class="text-muted d-block">Chi phí dự kiến</small>
+                                <p class="mb-0 fw-bold text-success">@Model.FormattedPrice</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <hr class="my-4">
+                    <div>
+                        <h6 class="fw-bold mb-2">
+                            <i class="bi bi-sticky text-primary-youmed me-2"></i>Ghi chú
+                        </h6>
+                        <p class="text-muted mb-0">@Model.Notes</p>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.CancellationReason))
+                {
+                    <hr class="my-4">
+                    <div class="alert alert-danger mb-0">
+                        <h6 class="fw-bold mb-2">
+                            <i class="bi bi-exclamation-triangle me-2"></i>Lý do hủy
+                        </h6>
+                        <p class="mb-0">@Model.CancellationReason</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Doctor Info Card -->
+            <div class="card-youmed p-4">
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-person-badge text-primary-youmed me-2"></i>Thông tin bác sĩ
+                </h5>
+
+                <div class="d-flex align-items-start">
+                    <img src="@(Model.DoctorProfileImage ?? "/assets/img/user.png")"
+                         class="rounded-circle me-3 shadow-sm"
+                         width="80" height="80"
+                         style="object-fit: cover;"
+                         alt="@Model.DoctorName"
+                         onerror="this.src='/assets/img/user.png'">
+                    <div class="flex-grow-1">
+                        <h5 class="fw-bold mb-1">@Model.DoctorName</h5>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-heart-pulse me-1"></i>@Model.SpecialtyName
+                        </p>
+                        <div class="row g-2">
+                            @if (!string.IsNullOrEmpty(Model.DoctorEmail))
+                            {
+                                <div class="col-md-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-envelope me-1"></i>@Model.DoctorEmail
+                                    </small>
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.DoctorPhone))
+                            {
+                                <div class="col-md-6">
+                                    <small class="text-muted">
+                                        <i class="bi bi-telephone me-1"></i>@Model.DoctorPhone
+                                    </small>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Patient Info Card -->
+            <div class="card-youmed p-4 mb-4">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-person-circle text-primary-youmed me-2"></i>Thông tin bệnh nhân
+                </h6>
+                <div class="mb-3">
+                    <small class="text-muted d-block">Họ và tên</small>
+                    <p class="mb-0 fw-bold">@Model.PatientName</p>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.PatientEmail))
+                {
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Email</small>
+                        <p class="mb-0">@Model.PatientEmail</p>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.PatientPhone))
+                {
+                    <div class="mb-0">
+                        <small class="text-muted d-block">Số điện thoại</small>
+                        <p class="mb-0">@Model.PatientPhone</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Timeline Card -->
+            <div class="card-youmed p-4 mb-4">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-clock-history text-primary-youmed me-2"></i>Lịch sử
+                </h6>
+                <div class="timeline">
+                    <div class="timeline-item mb-3">
+                        <div class="d-flex">
+                            <div class="timeline-marker bg-primary-youmed"></div>
+                            <div class="ms-3">
+                                <small class="text-muted d-block">Ngày tạo</small>
+                                <p class="mb-0 small">@Model.FormattedCreatedAt</p>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <div class="timeline-item">
+                            <div class="d-flex">
+                                <div class="timeline-marker bg-info"></div>
+                                <div class="ms-3">
+                                    <small class="text-muted d-block">Cập nhật lần cuối</small>
+                                    <p class="mb-0 small">@Model.FormattedUpdatedAt</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Actions Card -->
+            <div class="card-youmed p-4">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-gear text-primary-youmed me-2"></i>Thao tác
+                </h6>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Appointment" asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                        <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                    </a>
+                    <a asp-controller="Doctor" asp-action="DoctorInfo" asp-route-id="@Model.AppointmentId" class="btn btn-outline-primary rounded-pill">
+                        <i class="bi bi-person-badge"></i> Xem thông tin bác sĩ
+                    </a>
+                    @if (Model.Status == "Completed")
+                    {
+                        <button class="btn btn-primary-youmed rounded-pill" disabled>
+                            <i class="bi bi-check-circle"></i> Đã hoàn thành
+                        </button>
+                    }
+                    else if (Model.Status == "Cancelled")
+                    {
+                        <button class="btn btn-danger rounded-pill" disabled>
+                            <i class="bi bi-x-circle"></i> Đã hủy
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-warning rounded-pill" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                            <i class="bi bi-x-circle"></i> Hủy lịch hẹn
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Appointment Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="cancelModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Hủy lịch hẹn
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="Cancel" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.AppointmentId" />
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Lưu ý:</strong> Hành động này không thể hoàn tác. Bác sĩ sẽ nhận được thông báo về việc hủy lịch hẹn.
+                    </div>
+                    <div class="mb-3">
+                        <label for="cancellationReason" class="form-label fw-bold">
+                            Lý do hủy lịch hẹn <span class="text-danger">*</span>
+                        </label>
+                        <textarea class="form-control"
+                                  id="cancellationReason"
+                                  name="cancellationReason"
+                                  rows="4"
+                                  placeholder="Vui lòng cho chúng tôi biết lý do bạn muốn hủy lịch hẹn này..."
+                                  required></textarea>
+                        <small class="text-muted">Tối thiểu 10 ký tự</small>
+                    </div>
+                    <div class="mb-3">
+                        <p class="mb-2"><strong>Thông tin lịch hẹn:</strong></p>
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="bi bi-calendar3 text-primary-youmed me-2"></i>@Model.FormattedDateTime</li>
+                            <li><i class="bi bi-person-badge text-primary-youmed me-2"></i>@Model.DoctorName</li>
+                            <li><i class="bi bi-hospital text-primary-youmed me-2"></i>@Model.ServiceName</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
+                        <i class="bi bi-x"></i> Đóng
+                    </button>
+                    <button type="submit" class="btn btn-danger rounded-pill">
+                        <i class="bi bi-check-circle"></i> Xác nhận hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            alert('@TempData["SuccessMessage"]');
+        });
+    </script>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            alert('@TempData["ErrorMessage"]');
+        });
+    </script>
+}
+
+<style>
+    .timeline-marker {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-top: 4px;
+    }
+</style>
+
+<script>
+    // Validate cancellation reason length
+    document.querySelector('form[action*="Cancel"]')?.addEventListener('submit', function(e) {
+        const reason = document.getElementById('cancellationReason').value.trim();
+        if (reason.length < 10) {
+            e.preventDefault();
+            alert('Lý do hủy phải có ít nhất 10 ký tự.');
+            return false;
+        }
+    });
+</script>

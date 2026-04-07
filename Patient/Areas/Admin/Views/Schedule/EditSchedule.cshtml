@@ -1,0 +1,72 @@
+@model DoctorSchedule
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Edit Schedule";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var doctors = ViewBag.Doctors as List<Doctor> ?? new();
+    var daysOfWeek = new List<SelectListItem>
+    {
+        new SelectListItem { Text="Sunday", Value="0" },
+        new SelectListItem { Text="Monday", Value="1" },
+        new SelectListItem { Text="Tuesday", Value="2" },
+        new SelectListItem { Text="Wednesday", Value="3" },
+        new SelectListItem { Text="Thursday", Value="4" },
+        new SelectListItem { Text="Friday", Value="5" },
+        new SelectListItem { Text="Saturday", Value="6" },
+    };
+}
+
+<div style="max-width:700px; margin:30px auto; padding:25px; background:#fff; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+    <h2>Edit Schedule</h2>
+
+    <form asp-area="Admin" asp-controller="Schedule" asp-action="EditSchedule" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ScheduleId" />
+
+        <div class="form-group">
+            <label>Doctor</label>
+            <select asp-for="DoctorId" class="form-control" asp-items="@(new SelectList(doctors, "DoctorId", "FirstName", Model.DoctorId))" required>
+                <option value="">-- Select Doctor --</option>
+            </select>
+            <span asp-validation-for="DoctorId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Day of Week</label>
+            <select asp-for="DayOfWeek" class="form-control" asp-items="@(new SelectList(daysOfWeek, "Value", "Text", Model.DayOfWeek))" required></select>
+            <span asp-validation-for="DayOfWeek" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Start Time</label>
+            <input type="time" name="StartTime" class="form-control" value="@Model.StartTime.ToString("HH:mm")" required />
+            <span asp-validation-for="StartTime" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>End Time</label>
+            <input type="time" name="EndTime" class="form-control" value="@Model.EndTime.ToString("HH:mm")" required />
+            <span asp-validation-for="EndTime" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Slot Duration (minutes)</label>
+            <input asp-for="SlotDurationMinutes" type="number" class="form-control" min="1" required />
+            <span asp-validation-for="SlotDurationMinutes" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Is Closed?</label>
+            <input type="checkbox" name="IsClosed" value="true" @(Model.IsClosed == true ? "checked" : "") />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:10px;">Save Changes</button>
+        <a href="@Url.Action("Index", "Schedule", new { area = "Admin" })" class="btn btn-secondary" style="margin-top:10px;">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

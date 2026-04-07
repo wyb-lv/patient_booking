@@ -1,0 +1,206 @@
+﻿@using Patient.Models.ViewModels
+@model List<AppointmentViewModel>
+@{
+    ViewData["Title"] = "Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                 <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <h2 class="fw-bold text-secondary mb-0">Booking History</h2>
+                 <div class="text-muted text-end">
+                    <small>Today</small>
+                    <p class="mb-0 fw-bold">@DateTime.Now.ToString("dd MMM yyyy")</p>
+                </div>
+            </div>
+
+            <div class="card-youmed p-4 mb-4">
+                 <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label for="filterDate" class="form-label fw-bold small text-muted">Filter by Date</label>
+                        <input type="date" name="filterDate" id="filterDate" value="@ViewBag.FilterDate" class="form-control rounded-pill bg-light border-0 px-3">
+                    </div>
+                    <div class="col-md-2">
+                         <button type="submit" class="btn btn-primary-youmed w-100">
+                             <i class="bi bi-filter"></i> Filter
+                         </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card-youmed">
+                <div class="card-header bg-white py-3 border-bottom border-light">
+                    <h5 class="card-title mb-0 fw-bold text-primary-youmed"><i class="bi bi-calendar-check me-2"></i>My Bookings</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                             <thead class="bg-light text-secondary small">
+                                <tr>
+                                    <th scope="col" class="py-3 ps-4 border-0 rounded-start">Booking ID</th>
+                                    <th scope="col" class="py-3 border-0">Title</th>
+                                    <th scope="col" class="py-3 border-0">Doctor</th>
+                                    <th scope="col" class="py-3 border-0">Date & Time</th>
+                                    <th scope="col" class="py-3 border-0">Status</th>
+                                    <th scope="col" class="py-3 text-end pe-4 border-0 rounded-end">Actions</th>
+                                </tr>
+                            </thead>
+                             <tbody>
+                                 @if (Model != null && Model.Any())
+                                 {
+                                     foreach (var appointment in Model)
+                                     {
+                                         <tr>
+                                            <td class="ps-4 fw-bold text-primary-youmed">@appointment.BookingCode</td>
+                                            <td>@appointment.Title</td>
+                                            <td>
+                                                <div>@appointment.DoctorName</div>
+                                                <small class="text-muted">@appointment.SpecialtyName</small>
+                                            </td>
+                                            <td>
+                                                <div>@appointment.FormattedDate</div>
+                                                <small class="text-muted">@appointment.FormattedTime</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge @appointment.StatusBadgeClass">@appointment.Status</span>
+                                            </td>
+                                            <td class="text-end pe-4">
+                                                <a asp-action="Details" asp-route-id="@appointment.AppointmentId" class="btn btn-sm btn-primary-youmed rounded-pill me-1">
+                                                    <i class="bi bi-eye"></i> Xem chi tiết
+                                                </a>
+                                                @if (appointment.Status != "Cancelled" && appointment.Status != "Completed")
+                                                {
+                                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#cancelModal-@appointment.AppointmentId">
+                                                        <i class="bi bi-x-circle"></i> Hủy
+                                                    </button>
+                                                }
+                                            </td>
+                                        </tr>
+                                     }
+                                 }
+                                 else
+                                 {
+                                     <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted">
+                                            <div class="py-4">
+                                                <i class="bi bi-calendar-x display-4 text-light mb-3 d-block"></i>
+                                                No bookings found.
+                                            </div>
+                                        </td>
+                                    </tr>
+                                 }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Cancel Modals for each appointment *@
+@if (Model != null && Model.Any())
+{
+    foreach (var appointment in Model)
+    {
+        if (appointment.Status != "Cancelled" && appointment.Status != "Completed")
+        {
+            <div class="modal fade" id="cancelModal-@appointment.AppointmentId" tabindex="-1" aria-labelledby="cancelModalLabel-@appointment.AppointmentId" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title" id="cancelModalLabel-@appointment.AppointmentId">
+                                <i class="bi bi-exclamation-triangle me-2"></i>Hủy lịch hẹn
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form asp-action="Cancel" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@appointment.AppointmentId" />
+                            <div class="modal-body">
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    <strong>Lưu ý:</strong> Hành động này không thể hoàn tác. Bác sĩ sẽ nhận được thông báo về việc hủy lịch hẹn.
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cancellationReason-@appointment.AppointmentId" class="form-label fw-bold">
+                                        Lý do hủy lịch hẹn <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control"
+                                              id="cancellationReason-@appointment.AppointmentId"
+                                              name="cancellationReason"
+                                              rows="4"
+                                              placeholder="Vui lòng cho chúng tôi biết lý do bạn muốn hủy lịch hẹn này..."
+                                              required></textarea>
+                                    <small class="text-muted">Tối thiểu 10 ký tự</small>
+                                </div>
+                                <div class="mb-3">
+                                    <p class="mb-2"><strong>Thông tin lịch hẹn:</strong></p>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><i class="bi bi-card-heading text-primary-youmed me-2"></i>@appointment.BookingCode</li>
+                                        <li><i class="bi bi-calendar3 text-primary-youmed me-2"></i>@appointment.FormattedDateTime</li>
+                                        <li><i class="bi bi-person-badge text-primary-youmed me-2"></i>@appointment.DoctorName</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
+                                    <i class="bi bi-x"></i> Đóng
+                                </button>
+                                <button type="submit" class="btn btn-danger rounded-pill">
+                                    <i class="bi bi-check-circle"></i> Xác nhận hủy
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            alert('@TempData["SuccessMessage"]');
+        });
+    </script>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            alert('@TempData["ErrorMessage"]');
+        });
+    </script>
+}
+
+<script>
+    // Validate cancellation reason length for all forms
+    document.querySelectorAll('form[action*="Cancel"]').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            const textarea = this.querySelector('textarea[name="cancellationReason"]');
+            const reason = textarea.value.trim();
+            if (reason.length < 10) {
+                e.preventDefault();
+                alert('Lý do hủy phải có ít nhất 10 ký tự.');
+                return false;
+            }
+        });
+    });
+</script>
+
+
